@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Файли з секретами не потрапляють у Git. Приклад заповнення - у .env.example
+.env

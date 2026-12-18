@@ -1,0 +1,33 @@
+// Опис таблиць бази даних. За ним Prisma створює міграції та типи TypeScript.
+
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Один список містить багато задач (зв'язок "один до багатьох").
+model List {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+  todos     Todo[]
+}
+
+model Todo {
+  id        Int      @id @default(autoincrement())
+  text      String
+  done      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // listId - зовнішній ключ. Cascade: разом зі списком видаляються його задачі.
+  listId Int
+  list   List @relation(fields: [listId], references: [id], onDelete: Cascade)
+
+  @@index([listId])
+}
